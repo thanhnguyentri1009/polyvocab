@@ -393,7 +393,9 @@
   },
   "header": {
     "switchAccount": "Đổi tài khoản",
-    "chooseLanguage": "Chọn ngôn ngữ muốn học"
+    "chooseLanguage": "Chọn ngôn ngữ muốn học",
+    "darkMode": "Giao diện tối",
+    "lightMode": "Giao diện sáng"
   },
   "eyebrow": {
     "welcome": "Xin chào",

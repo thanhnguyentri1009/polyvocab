@@ -15,10 +15,10 @@ interface Section {
 
 function ExampleRow({ zh, pinyin, vi }: { zh: string; pinyin: string; vi: string }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 2, padding: "10px 14px", background: "rgba(255,255,255,0.7)", borderRadius: 10, marginBottom: 8 }}>
-      <span style={{ fontSize: 22, fontWeight: 700, color: "#333", fontFamily: "serif" }}>{zh}</span>
-      <span style={{ fontSize: 13, color: "#888", fontStyle: "italic" }}>{pinyin}</span>
-      <span style={{ fontSize: 14, color: "#555" }}>→ {vi}</span>
+    <div style={{ display: "flex", flexDirection: "column", gap: 2, padding: "10px 14px", background: "var(--surface-glass)", borderRadius: 10, marginBottom: 8 }}>
+      <span style={{ fontSize: 22, fontWeight: 700, color: "var(--ink)", fontFamily: "serif" }}>{zh}</span>
+      <span style={{ fontSize: 13, color: "var(--subtle)", fontStyle: "italic" }}>{pinyin}</span>
+      <span style={{ fontSize: 14, color: "var(--ink-2)" }}>→ {vi}</span>
     </div>
   );
 }
@@ -50,7 +50,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#5b8ecf">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Mỗi <strong>chữ Hán</strong> là một âm tiết có nghĩa. Tiếng Trung <strong>không có bảng chữ cái</strong> — bạn học từng chữ một.
           </Text>
         </RuleBox>
@@ -61,32 +61,32 @@ const SECTIONS: Section[] = [
             { zh: "他", py: "tā", vi: "Anh ấy" },
             { zh: "好", py: "hǎo", vi: "Tốt / Khỏe" },
           ].map((e) => (
-            <div key={e.zh} style={{ textAlign: "center", padding: "10px 8px", background: "rgba(255,255,255,0.8)", borderRadius: 10, border: "1px solid #d0e4f7" }}>
+            <div key={e.zh} style={{ textAlign: "center", padding: "10px 8px", background: "var(--surface-glass)", borderRadius: 10, border: "1px solid color-mix(in srgb, #d0e4f7 var(--pastel-keep), var(--line-strong))" }}>
               <div style={{ fontSize: 28, fontFamily: "serif", fontWeight: 700, color: "#5b8ecf" }}>{e.zh}</div>
-              <div style={{ fontSize: 12, color: "#888", fontStyle: "italic" }}>{e.py}</div>
-              <div style={{ fontSize: 13, color: "#555" }}>{e.vi}</div>
+              <div style={{ fontSize: 12, color: "var(--subtle)", fontStyle: "italic" }}>{e.py}</div>
+              <div style={{ fontSize: 13, color: "var(--ink-2)" }}>{e.vi}</div>
             </div>
           ))}
         </div>
         <RuleBox accent="#5b8ecf">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             <strong>Bính âm (拼音 Pīnyīn)</strong> là hệ thống La-tinh hóa giúp bạn đọc tiếng Trung. Học bính âm ở tab <em>Bính âm</em> trước khi học từ vựng!
           </Text>
         </RuleBox>
         <div style={{ marginTop: 8 }}>
-          <Text style={{ fontSize: 13, color: "#666" }}>Tiếng Trung có <strong>4 thanh điệu</strong> + 1 thanh nhẹ:</Text>
+          <Text style={{ fontSize: 13, color: "var(--muted)" }}>Tiếng Trung có <strong>4 thanh điệu</strong> + 1 thanh nhẹ:</Text>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
             {[
               { mark: "ā", num: "1", name: "Bằng", color: "#5b8ecf" },
               { mark: "á", num: "2", name: "Sắc", color: "#e07a5f" },
               { mark: "ǎ", num: "3", name: "Hỏi", color: "#4caf7d" },
               { mark: "à", num: "4", name: "Nặng", color: "#9b59b6" },
-              { mark: "a", num: "0", name: "Nhẹ", color: "#999" },
+              { mark: "a", num: "0", name: "Nhẹ", color: "var(--subtle)" },
             ].map((t) => (
               <div key={t.num} style={{ textAlign: "center", padding: "6px 10px", background: t.color + "15", borderRadius: 8, border: `1px solid ${t.color}33` }}>
                 <div style={{ fontSize: 18, fontWeight: 700, color: t.color }}>{t.mark}</div>
-                <div style={{ fontSize: 11, color: "#777" }}>Thanh {t.num}</div>
-                <div style={{ fontSize: 11, color: "#888" }}>{t.name}</div>
+                <div style={{ fontSize: 11, color: "var(--muted)" }}>Thanh {t.num}</div>
+                <div style={{ fontSize: 11, color: "var(--subtle)" }}>{t.name}</div>
               </div>
             ))}
           </div>
@@ -104,14 +104,14 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#4caf7d">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Cấu trúc câu tiếng Trung giống tiếng Anh: <strong>Chủ ngữ + Vị ngữ + Tân ngữ</strong>
           </Text>
           <div style={{ marginTop: 8, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
             <Tag color="#5b8ecf">Chủ ngữ (S)</Tag>
-            <span style={{ color: "#999" }}>+</span>
+            <span style={{ color: "var(--subtle)" }}>+</span>
             <Tag color="#4caf7d">Động từ (V)</Tag>
-            <span style={{ color: "#999" }}>+</span>
+            <span style={{ color: "var(--subtle)" }}>+</span>
             <Tag color="#e07a5f">Tân ngữ (O)</Tag>
           </div>
         </RuleBox>
@@ -121,13 +121,13 @@ const SECTIONS: Section[] = [
         <ExampleRow zh="她 学 中文。" pinyin="Tā xué Zhōngwén." vi="Cô ấy học tiếng Trung." />
 
         <RuleBox accent="#4caf7d">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             <strong>Thời gian</strong> thường đặt <em>trước động từ</em> hoặc đầu câu (khác tiếng Anh):<br />
             <span style={{ fontFamily: "serif", fontSize: 16 }}>我<strong>今天</strong>吃饭。</span> → Hôm nay tôi ăn cơm.
           </Text>
         </RuleBox>
 
-        <Text style={{ fontSize: 13, color: "#666" }}>Câu phủ định — dùng <strong style={{ fontSize: 16, fontFamily: "serif" }}>不</strong> (bù) hoặc <strong style={{ fontSize: 16, fontFamily: "serif" }}>没</strong> (méi):</Text>
+        <Text style={{ fontSize: 13, color: "var(--muted)" }}>Câu phủ định — dùng <strong style={{ fontSize: 16, fontFamily: "serif" }}>不</strong> (bù) hoặc <strong style={{ fontSize: 16, fontFamily: "serif" }}>没</strong> (méi):</Text>
         <div style={{ marginTop: 6 }}>
           <ExampleRow zh="我不吃饭。" pinyin="Wǒ bù chī fàn." vi="Tôi không ăn cơm." />
           <ExampleRow zh="我没吃饭。" pinyin="Wǒ méi chī fàn." vi="Tôi chưa/không ăn cơm (thực tế)." />
@@ -145,7 +145,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#e07a5f">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Trung <strong>không chia động từ</strong> theo thì! Thay vào đó, dùng <strong>từ chỉ thời gian</strong> và <strong>trợ từ ngữ khí</strong>.
           </Text>
         </RuleBox>
@@ -182,20 +182,20 @@ const SECTIONS: Section[] = [
               <Text style={{ fontWeight: 600, color: block.color, fontSize: 13 }}>{block.label}</Text>
             </div>
             {block.items.map((item) => (
-              <div key={item.zh} style={{ display: "flex", flexDirection: "column", gap: 1, padding: "8px 12px", background: "rgba(255,255,255,0.7)", borderRadius: 10, marginBottom: 6, borderLeft: `3px solid ${block.color}66` }}>
+              <div key={item.zh} style={{ display: "flex", flexDirection: "column", gap: 1, padding: "8px 12px", background: "var(--surface-glass)", borderRadius: 10, marginBottom: 6, borderLeft: `3px solid ${block.color}66` }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 18, fontWeight: 700, color: "#333", fontFamily: "serif" }}>{item.zh}</span>
+                  <span style={{ fontSize: 18, fontWeight: 700, color: "var(--ink)", fontFamily: "serif" }}>{item.zh}</span>
                   {item.note && <Tag color={block.color}>{item.note}</Tag>}
                 </div>
-                <span style={{ fontSize: 12, color: "#999", fontStyle: "italic" }}>{item.py}</span>
-                <span style={{ fontSize: 13, color: "#555" }}>→ {item.vi}</span>
+                <span style={{ fontSize: 12, color: "var(--subtle)", fontStyle: "italic" }}>{item.py}</span>
+                <span style={{ fontSize: 13, color: "var(--ink-2)" }}>→ {item.vi}</span>
               </div>
             ))}
           </div>
         ))}
 
         <RuleBox accent="#e07a5f">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             Cũng có thể thêm từ chỉ thời gian vào đầu câu:<br />
             <span style={{ fontFamily: "serif", fontSize: 15 }}>昨天</span> (zuótiān) = hôm qua &nbsp;|&nbsp;
             <span style={{ fontFamily: "serif", fontSize: 15 }}>今天</span> (jīntiān) = hôm nay &nbsp;|&nbsp;
@@ -215,7 +215,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#9b59b6">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Trung có <strong>3 cách hỏi</strong> chính.
           </Text>
         </RuleBox>
@@ -235,10 +235,10 @@ const SECTIONS: Section[] = [
             { zh: "为什么", py: "wèishénme", vi: "tại sao?" },
             { zh: "怎么", py: "zěnme", vi: "như thế nào?" },
           ].map((q) => (
-            <div key={q.zh} style={{ padding: "7px 10px", background: "rgba(255,255,255,0.8)", borderRadius: 8, border: "1px solid #c8a8e8" }}>
+            <div key={q.zh} style={{ padding: "7px 10px", background: "var(--surface-glass)", borderRadius: 8, border: "1px solid color-mix(in srgb, #c8a8e8 var(--pastel-keep), var(--line-strong))" }}>
               <div style={{ fontSize: 16, fontFamily: "serif", fontWeight: 700, color: "#9b59b6" }}>{q.zh}</div>
-              <div style={{ fontSize: 11, color: "#aaa", fontStyle: "italic" }}>{q.py}</div>
-              <div style={{ fontSize: 12, color: "#666" }}>{q.vi}</div>
+              <div style={{ fontSize: 11, color: "var(--subtle)", fontStyle: "italic" }}>{q.py}</div>
+              <div style={{ fontSize: 12, color: "var(--muted)" }}>{q.vi}</div>
             </div>
           ))}
         </div>
@@ -261,9 +261,9 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#1abc9c">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Trong tiếng Trung, khi đếm danh từ bạn <strong>phải dùng lượng từ</strong> giữa số và danh từ. Giống như tiếng Việt!<br />
-            <span style={{ fontSize: 13, color: "#666" }}>Số + Lượng từ + Danh từ</span>
+            <span style={{ fontSize: 13, color: "var(--muted)" }}>Số + Lượng từ + Danh từ</span>
           </Text>
         </RuleBox>
 
@@ -276,10 +276,10 @@ const SECTIONS: Section[] = [
             { zh: "只", py: "zhī", vi: "con (chim, mèo, tay)" },
             { zh: "杯", py: "bēi", vi: "ly, cốc (đồ uống)" },
           ].map((m) => (
-            <div key={m.zh} style={{ padding: "8px 10px", background: "rgba(255,255,255,0.8)", borderRadius: 8, border: "1px solid #a0e4d3" }}>
+            <div key={m.zh} style={{ padding: "8px 10px", background: "var(--surface-glass)", borderRadius: 8, border: "1px solid color-mix(in srgb, #a0e4d3 var(--pastel-keep), var(--line-strong))" }}>
               <span style={{ fontSize: 20, fontFamily: "serif", fontWeight: 700, color: "#1abc9c" }}>{m.zh}</span>
-              <span style={{ fontSize: 12, color: "#aaa", fontStyle: "italic", marginLeft: 6 }}>{m.py}</span>
-              <div style={{ fontSize: 12, color: "#666", marginTop: 2 }}>{m.vi}</div>
+              <span style={{ fontSize: 12, color: "var(--subtle)", fontStyle: "italic", marginLeft: 6 }}>{m.py}</span>
+              <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>{m.vi}</div>
             </div>
           ))}
         </div>
@@ -289,7 +289,7 @@ const SECTIONS: Section[] = [
         <ExampleRow zh="一杯茶" pinyin="yī bēi chá" vi="một ly trà" />
 
         <RuleBox accent="#1abc9c">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             Không biết lượng từ? Dùng <strong style={{ fontFamily: "serif", fontSize: 16 }}>个</strong> (gè) trong hầu hết trường hợp — người bản ngữ vẫn hiểu!
           </Text>
         </RuleBox>
@@ -301,10 +301,10 @@ const SECTIONS: Section[] = [
             ["四", "sì", "4"], ["五", "wǔ", "5"], ["六", "liù", "6"],
             ["七", "qī", "7"], ["八", "bā", "8"], ["九", "jiǔ", "9"], ["十", "shí", "10"],
           ].map(([zh, py, n]) => (
-            <div key={n} style={{ textAlign: "center", padding: "6px 8px", background: "rgba(255,255,255,0.8)", borderRadius: 8, border: "1px solid #a0e4d3", minWidth: 44 }}>
+            <div key={n} style={{ textAlign: "center", padding: "6px 8px", background: "var(--surface-glass)", borderRadius: 8, border: "1px solid color-mix(in srgb, #a0e4d3 var(--pastel-keep), var(--line-strong))", minWidth: 44 }}>
               <div style={{ fontSize: 18, fontFamily: "serif", fontWeight: 700, color: "#1abc9c" }}>{zh}</div>
-              <div style={{ fontSize: 10, color: "#aaa" }}>{py}</div>
-              <div style={{ fontSize: 11, color: "#777" }}>{n}</div>
+              <div style={{ fontSize: 10, color: "var(--subtle)" }}>{py}</div>
+              <div style={{ fontSize: 11, color: "var(--muted)" }}>{n}</div>
             </div>
           ))}
         </div>
@@ -318,10 +318,10 @@ export default function ChineseBeginnerGuide() {
 
   return (
     <div style={{ padding: "24px 16px", maxWidth: 720, margin: "0 auto" }}>
-      <Title level={2} style={{ textAlign: "center", color: "#5b6b7a", fontSize: "clamp(20px, 5vw, 28px)", marginBottom: 4 }}>
+      <Title level={2} style={{ textAlign: "center", color: "var(--muted)", fontSize: "clamp(20px, 5vw, 28px)", marginBottom: 4 }}>
         Cho người mới bắt đầu
       </Title>
-      <Text style={{ display: "block", textAlign: "center", marginBottom: 28, color: "#8a97a3", fontSize: 14 }}>
+      <Text style={{ display: "block", textAlign: "center", marginBottom: 28, color: "var(--subtle)", fontSize: 14 }}>
         Nền tảng ngữ pháp tiếng Trung — học trước khi vào HSK
       </Text>
 
@@ -333,7 +333,7 @@ export default function ChineseBeginnerGuide() {
               key={sec.id}
               style={{
                 borderRadius: 16,
-                background: sec.color,
+                background: `color-mix(in srgb, ${sec.color} var(--pastel-keep), color-mix(in srgb, ${sec.accent} 12%, var(--surface)))`,
                 border: `1.5px solid ${sec.accent}33`,
                 boxShadow: isOpen ? `0 4px 20px ${sec.accent}22` : "0 2px 8px rgba(0,0,0,0.04)",
                 overflow: "hidden",
@@ -373,8 +373,8 @@ export default function ChineseBeginnerGuide() {
         })}
       </div>
 
-      <div style={{ marginTop: 28, padding: "16px 20px", background: "linear-gradient(135deg, #fff6ea, #eaf3ff)", borderRadius: 16, border: "1px solid #e0d8f0", textAlign: "center" }}>
-        <Text style={{ fontSize: 14, color: "#666" }}>
+      <div style={{ marginTop: 28, padding: "16px 20px", background: "linear-gradient(135deg, color-mix(in srgb, #fff6ea var(--pastel-keep), var(--surface)), color-mix(in srgb, #eaf3ff var(--pastel-keep), var(--surface)))", borderRadius: 16, border: "1px solid color-mix(in srgb, #e0d8f0 var(--pastel-keep), var(--line-strong))", textAlign: "center" }}>
+        <Text style={{ fontSize: 14, color: "var(--muted)" }}>
           Đã nắm vững cơ bản? Bắt đầu với cấp <strong>Starter</strong> (từ vựng nền tảng) rồi lên <strong>HSK 1</strong> để xây dựng vốn từ!
         </Text>
       </div>

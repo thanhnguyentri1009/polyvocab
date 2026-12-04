@@ -8,7 +8,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(246, 245, 241, 0.86);
+  background: var(--header-bg);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -149,6 +149,26 @@
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  background: var(--line);
 }
 
 .menu-account {
@@ -543,7 +563,7 @@
 }
 
 .list-row:hover {
-  background: #fbfaf7;
+  background: var(--row-hover);
 }
 
 .list-title {
@@ -715,7 +735,7 @@
 
 .flashcard-back {
   transform: rotateY(180deg);
-  background: #fdfcf8;
+  background: var(--card-back);
 }
 
 .flashcard-word {
@@ -1055,11 +1075,11 @@
 .option[data-state='correct'] {
   border-color: var(--success);
   background: var(--success-soft);
-  box-shadow: 0 0 0 3px rgba(31, 122, 70, 0.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 12%, transparent);
 }
 
 .option[data-state='correct'] .option-key {
-  color: #fff;
+  color: var(--on-solid);
   background: var(--success);
   border-color: var(--success);
 }
@@ -1075,7 +1095,7 @@
 }
 
 .option[data-state='wrong'] .option-key {
-  color: #fff;
+  color: var(--on-solid);
   background: var(--danger);
   border-color: var(--danger);
 }
@@ -1330,7 +1350,7 @@
 
 .explanation[data-tone='success'] {
   background: var(--success-soft);
-  border-color: rgba(31, 122, 70, 0.25);
+  border-color: color-mix(in srgb, var(--success) 25%, transparent);
 }
 
 .explanation[data-tone='success'] strong {
@@ -1338,12 +1358,12 @@
 }
 
 .explanation[data-tone='warning'] {
-  background: #f8f1e1;
-  border-color: rgba(148, 98, 0, 0.25);
+  background: var(--warning-soft);
+  border-color: color-mix(in srgb, var(--warning) 25%, transparent);
 }
 
 .explanation[data-tone='warning'] strong {
-  color: #946200;
+  color: var(--warning);
 }
 
 .explanation p {

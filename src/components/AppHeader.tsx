@@ -3,7 +3,9 @@ import { Dropdown, type MenuProps } from "antd";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import type { LearningTrack } from "../utils/learningTrack";
+import type { ThemeMode } from "../utils/themeMode";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "./ThemeToggle";
 
 export const TRACKS: { key: LearningTrack; glyph: string; lang: string; titleKey: string; home: string }[] = [
   { key: "english", glyph: "Aa", lang: "en", titleKey: "trackSelect.englishTitle", home: "/" },
@@ -25,9 +27,11 @@ interface AppHeaderProps {
   track: LearningTrack | null;
   onChangeTrack: (track: LearningTrack) => void;
   account: { name: string; onSwitch: () => void } | null;
+  themeMode: ThemeMode;
+  onChangeTheme: (mode: ThemeMode) => void;
 }
 
-export default function AppHeader({ track, onChangeTrack, account }: AppHeaderProps) {
+export default function AppHeader({ track, onChangeTrack, account, themeMode, onChangeTheme }: AppHeaderProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const current = TRACKS.find((tr) => tr.key === track);
@@ -104,6 +108,8 @@ export default function AppHeader({ track, onChangeTrack, account }: AppHeaderPr
         )}
 
         <span className="header-spacer" />
+
+        <ThemeToggle mode={themeMode} onChange={onChangeTheme} />
 
         <LanguageSwitcher />
 

@@ -126,7 +126,7 @@ export default function SpeakingSession({ level, onBack }: Props) {
   };
 
   const resultColor =
-    score >= 0.85 ? "#1f7a46" : score >= 0.5 ? "#946200" : "#b8352b";
+    score >= 0.85 ? "var(--success)" : score >= 0.5 ? "var(--warning)" : "var(--danger)";
   const resultLabel =
     score >= 0.85
       ? t("speakingSession.excellent")
@@ -167,7 +167,7 @@ export default function SpeakingSession({ level, onBack }: Props) {
                   height: 80,
                   borderRadius: "50%",
                   background:
-                    status === "listening" ? "#b8352b" : level.accent,
+                    status === "listening" ? "var(--danger)" : level.accent,
                   border: "none",
                   cursor: SpeechRecognitionAPI ? "pointer" : "not-allowed",
                   display: "inline-flex",
@@ -188,7 +188,7 @@ export default function SpeakingSession({ level, onBack }: Props) {
                 <AudioOutlined style={{ fontSize: 32, color: "#fff" }} />
               </button>
 
-              <div style={{ marginTop: 10, color: "#5f636b", fontSize: 14 }}>
+              <div style={{ marginTop: 10, color: "var(--muted)", fontSize: 14 }}>
                 {!SpeechRecognitionAPI
                   ? t("speakingSession.requiresChrome")
                   : status === "idle"
@@ -232,7 +232,7 @@ export default function SpeakingSession({ level, onBack }: Props) {
               {/* Transcript */}
               <div
                 style={{
-                  background: "#f6f5f1",
+                  background: "var(--bg)",
                   borderRadius: 10,
                   padding: "10px 16px",
                   marginBottom: 20,
@@ -240,8 +240,8 @@ export default function SpeakingSession({ level, onBack }: Props) {
                   margin: "0 auto 20px",
                 }}
               >
-                <Text style={{ color: "#5f636b", fontSize: 12 }}>{t("speakingSession.youSaid")}</Text>
-                <Text style={{ color: "#1c1d1f", fontSize: 14, fontStyle: "italic" }}>
+                <Text style={{ color: "var(--muted)", fontSize: 12 }}>{t("speakingSession.youSaid")}</Text>
+                <Text style={{ color: "var(--ink)", fontSize: 14, fontStyle: "italic" }}>
                   "{transcript}"
                 </Text>
               </div>

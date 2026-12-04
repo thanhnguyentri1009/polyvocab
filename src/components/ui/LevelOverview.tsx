@@ -10,7 +10,7 @@ import {
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import PageHeader from '../PageHeader'
-import { COLORS } from '../../theme'
+import { COLORS, useThemeColors } from '../../theme'
 
 const BATCH_SIZE_OPTIONS = [3, 6, 10]
 const PAGE = 60
@@ -58,6 +58,7 @@ export default function LevelOverview<T>({
   onBack,
 }: LevelOverviewProps<T>) {
   const { t, i18n } = useTranslation()
+  const colors = useThemeColors()
   const k = (key: string, opts?: Record<string, unknown>) => t(`${i18nPrefix}levelDetail.${key}`, opts)
   const nf = new Intl.NumberFormat(i18n.language)
   const [showLearned, setShowLearned] = useState(false)
@@ -144,8 +145,8 @@ export default function LevelOverview<T>({
           percent={percent}
           size={96}
           strokeWidth={8}
-          strokeColor={isComplete ? COLORS.success : COLORS.ink}
-          railColor={COLORS.line}
+          strokeColor={isComplete ? colors.success : colors.ink}
+          railColor={colors.line}
           format={(p) => <span style={{ fontSize: 20, fontWeight: 600, color: COLORS.ink }}>{p}%</span>}
         />
         <div className="level-hero-stats">

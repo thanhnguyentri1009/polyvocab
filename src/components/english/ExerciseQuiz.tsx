@@ -3,6 +3,7 @@ import { Button, Modal, Progress, Typography } from "antd";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useHotkeys } from "../../hooks/useHotkeys";
+import { useThemeColors } from "../../theme";
 import PageHeader from "../PageHeader";
 import { KeyHint } from "../ui/Session";
 import type { ExerciseCategory, ExerciseQuestion } from "../../data/english/exercises";
@@ -43,6 +44,7 @@ type View = "stages" | "quiz" | "stage-done";
 
 export default function ExerciseQuiz({ category, syncCode }: Props) {
   const { t } = useTranslation();
+  const colors = useThemeColors();
   // "-" in the data marks the zero article (no article at all).
   const optionLabel = (opt: string) => (opt.trim() === "-" ? t("exerciseQuiz.noArticle") : opt);
   const { questions, key: categoryKey, accent, title } = category;
@@ -243,7 +245,7 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
         </Button>
       }
       title={
-        <span style={{ color: "#1f7a46", fontWeight: 700 }}>
+        <span style={{ color: "var(--success)", fontWeight: 700 }}>
           {view === "stages"
             ? t("exerciseQuiz.correctAnswersTotal", { count: allCorrect.length })
             : t("exerciseQuiz.correctAnswersStage", {
@@ -257,23 +259,23 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
       styles={{ body: { maxHeight: "60vh", overflowY: "auto", padding: "16px 0" } }}
     >
       {modalItems.length === 0 ? (
-        <Text style={{ color: "#5f636b" }}>{t("exerciseQuiz.noCorrectYet")}</Text>
+        <Text style={{ color: "var(--muted)" }}>{t("exerciseQuiz.noCorrectYet")}</Text>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           {modalItems.map((item, i) => (
             <div key={item.id} style={{
               borderRadius: 10,
-              border: "1px solid #1f7a4633",
-              background: "#e9f4ec",
+              border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)",
+              background: "var(--success-soft)",
               padding: "14px 16px",
             }}>
-              <Text style={{ fontWeight: 600, color: "#1c1d1f", display: "block", marginBottom: 6 }}>
+              <Text style={{ fontWeight: 600, color: "var(--ink)", display: "block", marginBottom: 6 }}>
                 {i + 1}. {item.question}
               </Text>
-              <Text style={{ color: "#1f7a46", fontWeight: 500, display: "block", marginBottom: 6 }}>
+              <Text style={{ color: "var(--success)", fontWeight: 500, display: "block", marginBottom: 6 }}>
                 {optionLabel(item.options[item.correctIndex])}
               </Text>
-              <Text style={{ color: "#1c1d1f", fontSize: 13, lineHeight: 1.6 }}>
+              <Text style={{ color: "var(--ink)", fontSize: 13, lineHeight: 1.6 }}>
                 {item.explanation}
               </Text>
             </div>
@@ -298,7 +300,7 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
   if (view === "stage-done") {
     const pct = Math.round((stageScore / total) * 100);
     const tier = pct >= 80 ? "great" : pct >= 50 ? "good" : "retry";
-    const scoreColor = tier === "great" ? "#1f7a46" : tier === "good" ? "#946200" : "#b8352b";
+    const scoreColor = tier === "great" ? "var(--success)" : tier === "good" ? "var(--warning)" : "var(--danger)";
     const hasNext = activeStage + 1 < totalStages;
 
     return (
@@ -314,7 +316,7 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
         </div>
         <Progress percent={pct} strokeColor={scoreColor} showInfo={false}
           style={{ display: "block", maxWidth: 260, margin: "16px auto 24px" }} />
-        <Text style={{ fontSize: 15, color: "#3d4046", display: "block" }}>
+        <Text style={{ fontSize: 15, color: "var(--ink-2)", display: "block" }}>
           {tier === "great"
             ? t("exerciseQuiz.tierGreat")
             : tier === "good"
@@ -389,7 +391,7 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
 
         {/* Question */}
         {isRetry && (
-          <Text style={{ color: "#2c4d86", fontSize: 12.5, fontWeight: 600, display: "block", textAlign: "center" }}>
+          <Text style={{ color: "var(--accent)", fontSize: 12.5, fontWeight: 600, display: "block", textAlign: "center" }}>
             {t("exerciseQuiz.retryNotice")}
           </Text>
         )}
@@ -464,9 +466,9 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
           percent={overallPct}
           size={88}
           strokeWidth={8}
-          strokeColor="#1c1d1f"
-          railColor="#e4e2dc"
-          format={(p) => <span style={{ fontSize: 18, fontWeight: 600, color: "#1c1d1f" }}>{p}%</span>}
+          strokeColor={colors.ink}
+          railColor={colors.line}
+          format={(p) => <span style={{ fontSize: 18, fontWeight: 600, color: "var(--ink)" }}>{p}%</span>}
         />
         <div className="level-hero-stats">
           <div className="stat-big">
@@ -502,37 +504,37 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
           const stScore = rec.correctIds.length;
           const stMastered = rec.masteredIds.length;
 
-          let cardBg = "#ffffff";
-          let cardBorder = "1px solid #e4e2dc";
-          let badgeBg = "#1c1d1f";
-          let badgeColor = "#fff";
-          let titleColor = "#1c1d1f";
+          let cardBg = "var(--surface)";
+          let cardBorder = "1px solid var(--line)";
+          let badgeBg = "var(--ink)";
+          let badgeColor = "var(--on-solid)";
+          let titleColor = "var(--ink)";
           let statusText = t("exerciseQuiz.notStarted");
-          let statusColor = "#5f636b";
+          let statusColor = "var(--muted)";
           let barPercent: number | null = null;
           let barColor = accent;
 
           if (locked) {
             statusText = t("exerciseQuiz.locked");
             cardBg = "transparent";
-            badgeBg = "#efede7";
-            badgeColor = "#8b8f96";
-            titleColor = "#5f636b";
+            badgeBg = "var(--bg-sunk)";
+            badgeColor = "var(--subtle)";
+            titleColor = "var(--muted)";
           } else if (isCompleted) {
             const pct = Math.round((stScore / STAGE_SIZE) * 100);
             statusText = t("exerciseQuiz.stageScoreLine", { score: stScore, size: STAGE_SIZE });
             if (pct >= 80) {
-              cardBorder = "1px solid #1f7a4666";
-              badgeBg = "#1f7a46"; badgeColor = "#fff";
-              titleColor = "#1f7a46"; statusColor = "#1f7a46";
+              cardBorder = "1px solid color-mix(in srgb, var(--success) 40%, transparent)";
+              badgeBg = "var(--success)"; badgeColor = "var(--on-solid)";
+              titleColor = "var(--success)"; statusColor = "var(--success)";
             } else if (pct >= 50) {
-              cardBorder = "1px solid #94620066";
-              badgeBg = "#946200"; badgeColor = "#fff";
-              titleColor = "#946200"; statusColor = "#946200";
+              cardBorder = "1px solid color-mix(in srgb, var(--warning) 40%, transparent)";
+              badgeBg = "var(--warning)"; badgeColor = "var(--on-solid)";
+              titleColor = "var(--warning)"; statusColor = "var(--warning)";
             } else {
-              cardBorder = "1px solid #b8352b66";
-              badgeBg = "#b8352b"; badgeColor = "#fff";
-              titleColor = "#b8352b"; statusColor = "#b8352b";
+              cardBorder = "1px solid color-mix(in srgb, var(--danger) 40%, transparent)";
+              badgeBg = "var(--danger)"; badgeColor = "var(--on-solid)";
+              titleColor = "var(--danger)"; statusColor = "var(--danger)";
             }
           } else if (isInProgress) {
             cardBorder = `1px solid ${accent}88`;
@@ -583,7 +585,7 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
                 <div style={{ fontWeight: 700, fontSize: 15, color: titleColor, marginBottom: 1 }}>
                   {t("exerciseQuiz.stageLabel", { n: idx + 1 })}
                 </div>
-                <div style={{ fontSize: 12, color: "#5f636b", marginBottom: 4 }}>
+                <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 4 }}>
                   {t("exerciseQuiz.questionRange", { start: startQ, end: endQ })}
                 </div>
                 {!locked && (
@@ -592,7 +594,7 @@ export default function ExerciseQuiz({ category, syncCode }: Props) {
                   </div>
                 )}
                 {!locked && !isCompleted && !isInProgress && (
-                  <ArrowRightOutlined style={{ position: "absolute", top: 18, right: 16, fontSize: 12, color: "#8b8f96" }} />
+                  <ArrowRightOutlined style={{ position: "absolute", top: 18, right: 16, fontSize: 12, color: "var(--subtle)" }} />
                 )}
                 {barPercent !== null && (
                   <Progress percent={barPercent} strokeColor={barColor} showInfo={false}

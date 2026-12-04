@@ -394,7 +394,9 @@
   },
   "header": {
     "switchAccount": "Switch account",
-    "chooseLanguage": "Choose a language to learn"
+    "chooseLanguage": "Choose a language to learn",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
   },
   "eyebrow": {
     "welcome": "Welcome",

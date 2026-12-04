@@ -41,7 +41,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#5b8ecf">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Mỗi từ trong câu đều thuộc một <strong>từ loại</strong> — hiểu từ loại giúp bạn xây dựng câu đúng ngữ pháp.
           </Text>
         </RuleBox>
@@ -56,8 +56,8 @@ const SECTIONS: Section[] = [
           ].map((p) => (
             <div key={p.name} style={{ padding: "10px 12px", background: p.color + "12", borderRadius: 10, border: `1px solid ${p.color}33` }}>
               <div style={{ fontWeight: 700, color: p.color, fontSize: 13, marginBottom: 3 }}>{p.name}</div>
-              <div style={{ fontSize: 12, color: "#666", marginBottom: 4 }}>{p.desc}</div>
-              <div style={{ fontSize: 12, color: "#999", fontStyle: "italic" }}>{p.ex}</div>
+              <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 4 }}>{p.desc}</div>
+              <div style={{ fontSize: 12, color: "var(--subtle)", fontStyle: "italic" }}>{p.ex}</div>
             </div>
           ))}
         </div>
@@ -74,7 +74,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#4caf7d">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Anh có thứ tự <strong>Chủ ngữ + Động từ + Tân ngữ (SVO)</strong>. Không được đảo thứ tự tự do như tiếng Việt.
           </Text>
         </RuleBox>
@@ -85,25 +85,25 @@ const SECTIONS: Section[] = [
           { pattern: "S + V + C", ex: "He is happy.", vi: "Anh ấy vui.", note: "C = tính từ/danh từ bổ nghĩa" },
           { pattern: "S + V + O + O", ex: "She gave me a book.", vi: "Cô ấy đưa cho tôi quyển sách.", note: "2 tân ngữ: người + vật" },
         ].map((r) => (
-          <div key={r.pattern} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.7)", borderRadius: 10, marginBottom: 8, borderLeft: "3px solid #4caf7d66" }}>
+          <div key={r.pattern} style={{ padding: "10px 14px", background: "var(--surface-glass)", borderRadius: 10, marginBottom: 8, borderLeft: "3px solid #4caf7d66" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
               <Tag color="#4caf7d">{r.pattern}</Tag>
-              <span style={{ fontSize: 15, fontWeight: 700, color: "#333" }}>{r.ex}</span>
+              <span style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)" }}>{r.ex}</span>
             </div>
-            <div style={{ fontSize: 13, color: "#555" }}>→ {r.vi}</div>
-            <div style={{ fontSize: 11, color: "#999", fontStyle: "italic" }}>{r.note}</div>
+            <div style={{ fontSize: 13, color: "var(--ink-2)" }}>→ {r.vi}</div>
+            <div style={{ fontSize: 11, color: "var(--subtle)", fontStyle: "italic" }}>{r.note}</div>
           </div>
         ))}
 
         <RuleBox accent="#4caf7d">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             <strong>Câu hỏi Yes/No</strong> — đảo trợ động từ lên đầu:<br />
             "You are a student." → "<strong>Are</strong> you a student?"<br />
             "She can swim." → "<strong>Can</strong> she swim?"
           </Text>
         </RuleBox>
         <RuleBox accent="#e07a5f">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             <strong>Câu hỏi Wh-</strong>: What / Where / When / Who / Why / How + trợ động từ + S + V?<br />
             "Where <strong>do</strong> you live?" &nbsp;|&nbsp; "What <strong>is</strong> your name?"
           </Text>
@@ -121,7 +121,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#e07a5f">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Anh có <strong>12 thì</strong>, chia theo 3 nhóm thời gian × 4 khía cạnh. Không cần thuộc hết ngay — bắt đầu với 4 thì cơ bản nhất.
           </Text>
         </RuleBox>
@@ -165,13 +165,13 @@ const SECTIONS: Section[] = [
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               {group.tenses.map((t) => (
-                <div key={t.name} style={{ padding: "8px 12px", background: "rgba(255,255,255,0.75)", borderRadius: 10, borderLeft: `3px solid ${group.color}55` }}>
+                <div key={t.name} style={{ padding: "8px 12px", background: "var(--surface-glass)", borderRadius: 10, borderLeft: `3px solid ${group.color}55` }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                     <span style={{ fontWeight: 700, fontSize: 13, color: group.color }}>{t.name}</span>
                     <Tag color={group.color}>{t.form}</Tag>
                   </div>
-                  <div style={{ fontSize: 13, color: "#444", marginTop: 2 }}>{t.ex}</div>
-                  <div style={{ fontSize: 12, color: "#888" }}>{t.vi}</div>
+                  <div style={{ fontSize: 13, color: "var(--ink-2)", marginTop: 2 }}>{t.ex}</div>
+                  <div style={{ fontSize: 12, color: "var(--subtle)" }}>{t.vi}</div>
                 </div>
               ))}
             </div>
@@ -190,7 +190,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#9b59b6">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Anh có <strong>mạo từ</strong> — tiếng Việt không có, nên đây là điểm khó nhất với người Việt học tiếng Anh.
           </Text>
         </RuleBox>
@@ -219,21 +219,21 @@ const SECTIONS: Section[] = [
             <div key={a.art} style={{ padding: "12px 14px", background: a.color + "12", borderRadius: 12, border: `1px solid ${a.color}33` }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
                 <span style={{ fontSize: 24, fontWeight: 900, color: a.color, fontStyle: "italic" }}>{a.art}</span>
-                <span style={{ fontSize: 13, color: "#555" }}>{a.rule}</span>
+                <span style={{ fontSize: 13, color: "var(--ink-2)" }}>{a.rule}</span>
               </div>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {a.examples.map((ex) => (
-                  <span key={ex} style={{ fontSize: 12, background: "rgba(255,255,255,0.8)", padding: "3px 8px", borderRadius: 6, color: a.color, fontStyle: "italic" }}>{ex}</span>
+                  <span key={ex} style={{ fontSize: 12, background: "var(--surface-glass)", padding: "3px 8px", borderRadius: 6, color: a.color, fontStyle: "italic" }}>{ex}</span>
                 ))}
               </div>
             </div>
           ))}
           <div style={{ padding: "10px 14px", background: "#99999912", borderRadius: 12, border: "1px solid #99999933" }}>
-            <span style={{ fontSize: 18, fontWeight: 900, color: "#999", fontStyle: "italic" }}>∅</span>
-            <span style={{ fontSize: 13, color: "#666", marginLeft: 10 }}>Không dùng mạo từ với: danh từ không đếm được, danh từ số nhiều chung chung, tên riêng</span>
+            <span style={{ fontSize: 18, fontWeight: 900, color: "var(--subtle)", fontStyle: "italic" }}>∅</span>
+            <span style={{ fontSize: 13, color: "var(--muted)", marginLeft: 10 }}>Không dùng mạo từ với: danh từ không đếm được, danh từ số nhiều chung chung, tên riêng</span>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 6 }}>
               {["Water is essential.", "Dogs are friendly.", "Vietnam is beautiful."].map((ex) => (
-                <span key={ex} style={{ fontSize: 12, background: "rgba(255,255,255,0.8)", padding: "3px 8px", borderRadius: 6, color: "#888", fontStyle: "italic" }}>{ex}</span>
+                <span key={ex} style={{ fontSize: 12, background: "var(--surface-glass)", padding: "3px 8px", borderRadius: 6, color: "var(--subtle)", fontStyle: "italic" }}>{ex}</span>
               ))}
             </div>
           </div>
@@ -251,7 +251,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#1abc9c">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Người Việt học tiếng Anh thường mắc những lỗi này do ảnh hưởng từ tiếng Việt.
           </Text>
         </RuleBox>
@@ -289,16 +289,16 @@ const SECTIONS: Section[] = [
               explain: '"Boring" = gây chán (sự vật). "Bored" = cảm thấy chán (con người). Nhớ: -ing (gây ra cảm giác) vs -ed (trải nghiệm cảm giác).',
             },
           ].map((m) => (
-            <div key={m.wrong} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #e0e0e0" }}>
-              <div style={{ padding: "8px 14px", background: "#ffe8e8", display: "flex", alignItems: "center", gap: 8 }}>
+            <div key={m.wrong} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid var(--line)" }}>
+              <div style={{ padding: "8px 14px", background: "var(--danger-soft)", display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ color: "#e74c3c", fontSize: 14 }}>✗</span>
                 <span style={{ fontSize: 14, color: "#c0392b", textDecoration: "line-through" }}>{m.wrong}</span>
               </div>
-              <div style={{ padding: "8px 14px", background: "#e8f5e9", display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ padding: "8px 14px", background: "var(--success-soft)", display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ color: "#27ae60", fontSize: 14 }}>✓</span>
                 <span style={{ fontSize: 14, fontWeight: 700, color: "#1e8449" }}>{m.right}</span>
               </div>
-              <div style={{ padding: "8px 14px", background: "rgba(255,255,255,0.8)", fontSize: 12, color: "#666" }}>
+              <div style={{ padding: "8px 14px", background: "var(--surface-glass)", fontSize: 12, color: "var(--muted)" }}>
                 {m.explain}
               </div>
             </div>
@@ -314,10 +314,10 @@ export default function EnglishBeginnerGuide() {
 
   return (
     <div style={{ padding: "24px 16px", maxWidth: 720, margin: "0 auto" }}>
-      <Title level={2} style={{ textAlign: "center", color: "#5b6b7a", fontSize: "clamp(20px, 5vw, 28px)", marginBottom: 4 }}>
+      <Title level={2} style={{ textAlign: "center", color: "var(--muted)", fontSize: "clamp(20px, 5vw, 28px)", marginBottom: 4 }}>
         Cho người mới bắt đầu
       </Title>
-      <Text style={{ display: "block", textAlign: "center", marginBottom: 28, color: "#8a97a3", fontSize: 14 }}>
+      <Text style={{ display: "block", textAlign: "center", marginBottom: 28, color: "var(--subtle)", fontSize: 14 }}>
         Nền tảng ngữ pháp tiếng Anh — hiểu cơ bản trước khi học từ vựng
       </Text>
 
@@ -329,7 +329,7 @@ export default function EnglishBeginnerGuide() {
               key={sec.id}
               style={{
                 borderRadius: 16,
-                background: sec.color,
+                background: `color-mix(in srgb, ${sec.color} var(--pastel-keep), color-mix(in srgb, ${sec.accent} 12%, var(--surface)))`,
                 border: `1.5px solid ${sec.accent}33`,
                 boxShadow: isOpen ? `0 4px 20px ${sec.accent}22` : "0 2px 8px rgba(0,0,0,0.04)",
                 overflow: "hidden",
@@ -369,8 +369,8 @@ export default function EnglishBeginnerGuide() {
         })}
       </div>
 
-      <div style={{ marginTop: 28, padding: "16px 20px", background: "linear-gradient(135deg, #eaf3ff, #eafff2)", borderRadius: 16, border: "1px solid #c8e0f0", textAlign: "center" }}>
-        <Text style={{ fontSize: 14, color: "#666" }}>
+      <div style={{ marginTop: 28, padding: "16px 20px", background: "linear-gradient(135deg, color-mix(in srgb, #eaf3ff var(--pastel-keep), var(--surface)), color-mix(in srgb, #eafff2 var(--pastel-keep), var(--surface)))", borderRadius: 16, border: "1px solid color-mix(in srgb, #c8e0f0 var(--pastel-keep), var(--line-strong))", textAlign: "center" }}>
+        <Text style={{ fontSize: 14, color: "var(--muted)" }}>
           Đã nắm vững cơ bản? Chuyển sang tab <strong>Từ vựng</strong> để bắt đầu học từ theo chủ đề!
         </Text>
       </div>

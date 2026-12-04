@@ -59,7 +59,7 @@ export default function ChineseSentenceLearn({
             border: 'none',
             cursor: 'pointer',
             fontSize: 14,
-            color: '#888',
+            color: 'var(--subtle)',
             padding: '4px 0',
             fontFamily: 'inherit',
             display: 'flex',
@@ -70,21 +70,21 @@ export default function ChineseSentenceLearn({
           ← {t('chinese.sentences.backToParts')}
         </button>
         <div style={{ flex: 1 }} />
-        <span style={{ fontSize: 13, color: '#999', fontWeight: 500 }}>
+        <span style={{ fontSize: 13, color: 'var(--subtle)', fontWeight: 500 }}>
           {index + 1} / {sentences.length}
         </span>
       </div>
 
       {/* Level + part badge */}
-      <div style={{ fontSize: 14, fontWeight: 600, color: '#555', marginBottom: 16 }}>
+      <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 16 }}>
         {levelTitle} · {t('chinese.sentences.part', { n: part })}
       </div>
 
       {/* Sentence card */}
       <div
         style={{
-          background: '#fff',
-          border: '1px solid #e8e6e0',
+          background: 'var(--surface)',
+          border: '1px solid var(--line)',
           borderRadius: 16,
           padding: '24px 20px',
           marginBottom: 12,
@@ -96,7 +96,7 @@ export default function ChineseSentenceLearn({
             style={{
               fontSize: 26,
               fontWeight: 700,
-              color: '#222',
+              color: 'var(--ink)',
               margin: 0,
               lineHeight: 1.5,
               fontFamily: 'serif',
@@ -111,7 +111,7 @@ export default function ChineseSentenceLearn({
             aria-label="Listen"
             style={{
               background: 'none',
-              border: '1px solid #e0ddd7',
+              border: '1px solid var(--line)',
               borderRadius: 8,
               padding: '6px 10px',
               cursor: 'pointer',
@@ -124,16 +124,16 @@ export default function ChineseSentenceLearn({
           </button>
         </div>
 
-        <div style={{ fontSize: 14, color: '#888', fontStyle: 'italic', marginTop: 8 }}>
+        <div style={{ fontSize: 14, color: 'var(--subtle)', fontStyle: 'italic', marginTop: 8 }}>
           {sentence.pinyin}
         </div>
 
-        <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #f0ede7' }}>
-          <div style={{ fontSize: 15, color: '#333', fontWeight: 500 }}>
+        <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--line)' }}>
+          <div style={{ fontSize: 15, color: 'var(--ink)', fontWeight: 500 }}>
             {isVi ? sentence.vi : sentence.meaning}
           </div>
           {isVi && (
-            <div style={{ fontSize: 13, color: '#999', marginTop: 4 }}>
+            <div style={{ fontSize: 13, color: 'var(--subtle)', marginTop: 4 }}>
               {sentence.meaning}
             </div>
           )}
@@ -146,14 +146,14 @@ export default function ChineseSentenceLearn({
         onClick={() => setShowBreakdown(v => !v)}
         style={{
           width: '100%',
-          background: showBreakdown ? '#f7f5f0' : '#fff',
-          border: '1px solid #e8e6e0',
+          background: showBreakdown ? 'var(--bg-sunk)' : 'var(--surface)',
+          border: '1px solid var(--line)',
           borderRadius: 12,
           padding: '12px 16px',
           cursor: 'pointer',
           fontSize: 13,
           fontWeight: 600,
-          color: '#555',
+          color: 'var(--ink-2)',
           fontFamily: 'inherit',
           display: 'flex',
           alignItems: 'center',
@@ -162,7 +162,7 @@ export default function ChineseSentenceLearn({
         }}
       >
         <span>📖 {t('chinese.sentences.breakdownTitle')}</span>
-        <span style={{ fontSize: 11, color: '#aaa' }}>{showBreakdown ? '▲' : '▼'}</span>
+        <span style={{ fontSize: 11, color: 'var(--subtle)' }}>{showBreakdown ? '▲' : '▼'}</span>
       </button>
 
       {showBreakdown && (
@@ -174,7 +174,7 @@ export default function ChineseSentenceLearn({
               <div
                 key={i}
                 style={{
-                  background: '#fff',
+                  background: 'var(--surface)',
                   border: `1px solid ${color}33`,
                   borderLeft: `4px solid ${color}`,
                   borderRadius: 10,
@@ -190,23 +190,23 @@ export default function ChineseSentenceLearn({
                     style={{
                       fontSize: 20,
                       fontWeight: 700,
-                      color: '#222',
+                      color: 'var(--ink)',
                       fontFamily: 'serif',
                       lineHeight: 1.3,
                     }}
                   >
                     {comp.text}
                   </div>
-                  <div style={{ fontSize: 11, color: '#aaa', fontStyle: 'italic' }}>
+                  <div style={{ fontSize: 11, color: 'var(--subtle)', fontStyle: 'italic' }}>
                     {comp.pinyin}
                   </div>
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 14, color: '#333', fontWeight: 500 }}>
+                  <div style={{ fontSize: 14, color: 'var(--ink)', fontWeight: 500 }}>
                     {isVi ? comp.vi : comp.meaning}
                   </div>
                   {isVi && (
-                    <div style={{ fontSize: 12, color: '#aaa' }}>{comp.meaning}</div>
+                    <div style={{ fontSize: 12, color: 'var(--subtle)' }}>{comp.meaning}</div>
                   )}
                 </div>
                 <span
@@ -238,13 +238,13 @@ export default function ChineseSentenceLearn({
           style={{
             flex: 1,
             padding: '12px',
-            background: index === 0 ? '#f7f5f0' : '#fff',
-            border: '1px solid #e8e6e0',
+            background: index === 0 ? 'var(--bg-sunk)' : 'var(--surface)',
+            border: '1px solid var(--line)',
             borderRadius: 10,
             cursor: index === 0 ? 'default' : 'pointer',
             fontSize: 14,
             fontWeight: 600,
-            color: index === 0 ? '#ccc' : '#555',
+            color: index === 0 ? 'var(--subtle)' : 'var(--ink-2)',
             fontFamily: 'inherit',
           }}
         >
@@ -257,13 +257,13 @@ export default function ChineseSentenceLearn({
           style={{
             flex: 1,
             padding: '12px',
-            background: !canAdvance ? '#f7f5f0' : '#c0392b',
-            border: !canAdvance ? '1px solid #e8e6e0' : 'none',
+            background: !canAdvance ? 'var(--bg-sunk)' : '#c0392b',
+            border: !canAdvance ? '1px solid var(--line)' : 'none',
             borderRadius: 10,
             cursor: !canAdvance ? 'default' : 'pointer',
             fontSize: 14,
             fontWeight: 600,
-            color: !canAdvance ? '#ccc' : '#fff',
+            color: !canAdvance ? 'var(--subtle)' : '#fff',
             fontFamily: 'inherit',
           }}
         >

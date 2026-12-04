@@ -13,10 +13,10 @@ function RuleBox({ children, accent }: { children: React.ReactNode; accent: stri
 
 function ExampleRow({ jp, roma, vi }: { jp: string; roma: string; vi: string }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 2, padding: "10px 14px", background: "rgba(255,255,255,0.7)", borderRadius: 10, marginBottom: 8 }}>
-      <span style={{ fontSize: 20, fontWeight: 700, color: "#333" }}>{jp}</span>
-      <span style={{ fontSize: 12, color: "#888", fontStyle: "italic" }}>{roma}</span>
-      <span style={{ fontSize: 13, color: "#555" }}>→ {vi}</span>
+    <div style={{ display: "flex", flexDirection: "column", gap: 2, padding: "10px 14px", background: "var(--surface-glass)", borderRadius: 10, marginBottom: 8 }}>
+      <span style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)" }}>{jp}</span>
+      <span style={{ fontSize: 12, color: "var(--subtle)", fontStyle: "italic" }}>{roma}</span>
+      <span style={{ fontSize: 13, color: "var(--ink-2)" }}>→ {vi}</span>
     </div>
   );
 }
@@ -50,7 +50,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#5b8ecf">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Nhật dùng <strong>3 hệ thống chữ viết</strong> kết hợp với nhau trong cùng một câu.
           </Text>
         </RuleBox>
@@ -62,13 +62,13 @@ const SECTIONS: Section[] = [
           ].map((s) => (
             <div key={s.name} style={{ padding: "12px 14px", background: s.color + "10", borderRadius: 12, border: `1px solid ${s.color}33` }}>
               <div style={{ fontWeight: 700, color: s.color, marginBottom: 4 }}>{s.name}</div>
-              <div style={{ fontSize: 13, color: "#555", marginBottom: 6 }}>{s.desc}</div>
+              <div style={{ fontSize: 13, color: "var(--ink-2)", marginBottom: 6 }}>{s.desc}</div>
               <div style={{ fontSize: 15, letterSpacing: 2, color: s.color + "cc" }}>{s.chars}</div>
             </div>
           ))}
         </div>
         <RuleBox accent="#5b8ecf">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             Ví dụ câu dùng cả 3: <strong>私はコーヒーが好きです。</strong><br />
             <span style={{ color: "#5b8ecf" }}>私・は・が・です</span> = Hiragana/Kanji &nbsp;|&nbsp;
             <span style={{ color: "#e07a5f" }}>コーヒー</span> = Katakana (coffee) &nbsp;|&nbsp;
@@ -88,14 +88,14 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#4caf7d">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Nhật có thứ tự <strong>Chủ ngữ → Tân ngữ → Động từ (SOV)</strong> — khác tiếng Anh và tiếng Trung. <strong>Động từ luôn ở cuối câu!</strong>
           </Text>
           <div style={{ marginTop: 8, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
             <Tag color="#5b8ecf">Chủ ngữ は/が</Tag>
-            <span style={{ color: "#999" }}>+</span>
+            <span style={{ color: "var(--subtle)" }}>+</span>
             <Tag color="#e07a5f">Tân ngữ を</Tag>
-            <span style={{ color: "#999" }}>+</span>
+            <span style={{ color: "var(--subtle)" }}>+</span>
             <Tag color="#4caf7d">Động từ (cuối câu)</Tag>
           </div>
         </RuleBox>
@@ -105,7 +105,7 @@ const SECTIONS: Section[] = [
         <ExampleRow jp="私は学生です。" roma="Watashi wa gakusei desu." vi="Tôi là học sinh." />
 
         <RuleBox accent="#4caf7d">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             Câu phủ định — thay <strong>ます → ません</strong> / <strong>です → ではありません</strong>:<br />
             食べません (tabemasen) = không ăn &nbsp;|&nbsp; 学生ではありません = không phải học sinh
           </Text>
@@ -123,7 +123,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#e07a5f">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Trợ từ là các ký tự nhỏ đặt <strong>sau danh từ</strong> để chỉ vai trò của từ đó trong câu. Đây là điểm quan trọng nhất của ngữ pháp tiếng Nhật!
           </Text>
         </RuleBox>
@@ -139,13 +139,13 @@ const SECTIONS: Section[] = [
             { p: "と", roma: "to", role: "Và / Cùng với", ex: "友達と行く (đi cùng bạn)" },
             { p: "の", roma: "no", role: "Sở hữu (của)", ex: "私の本 (sách của tôi)" },
           ].map((item) => (
-            <div key={item.p} style={{ padding: "8px 10px", background: "rgba(255,255,255,0.8)", borderRadius: 10, border: "1px solid #f0c8a8" }}>
+            <div key={item.p} style={{ padding: "8px 10px", background: "var(--surface-glass)", borderRadius: 10, border: "1px solid color-mix(in srgb, #f0c8a8 var(--pastel-keep), var(--line-strong))" }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
                 <span style={{ fontSize: 22, fontWeight: 700, color: "#e07a5f" }}>{item.p}</span>
-                <span style={{ fontSize: 11, color: "#aaa", fontStyle: "italic" }}>{item.roma}</span>
+                <span style={{ fontSize: 11, color: "var(--subtle)", fontStyle: "italic" }}>{item.roma}</span>
               </div>
-              <div style={{ fontSize: 12, color: "#666", fontWeight: 600 }}>{item.role}</div>
-              <div style={{ fontSize: 11, color: "#999", marginTop: 2 }}>{item.ex}</div>
+              <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{item.role}</div>
+              <div style={{ fontSize: 11, color: "var(--subtle)", marginTop: 2 }}>{item.ex}</div>
             </div>
           ))}
         </div>
@@ -162,7 +162,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#9b59b6">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Nhật có <strong>2 nhóm động từ</strong> chính và cách chia khác nhau. Dạng lịch sự dùng <strong>ます (masu)</strong>.
           </Text>
         </RuleBox>
@@ -175,11 +175,11 @@ const SECTIONS: Section[] = [
             { dict: "起きる", masu: "起きます", vi: "thức dậy" },
             { dict: "寝る", masu: "寝ます", vi: "ngủ" },
           ].map((v) => (
-            <div key={v.dict} style={{ padding: "8px 10px", background: "rgba(255,255,255,0.8)", borderRadius: 8, border: "1px solid #c8a8e8" }}>
+            <div key={v.dict} style={{ padding: "8px 10px", background: "var(--surface-glass)", borderRadius: 8, border: "1px solid color-mix(in srgb, #c8a8e8 var(--pastel-keep), var(--line-strong))" }}>
               <span style={{ fontSize: 16, fontWeight: 700, color: "#9b59b6" }}>{v.dict}</span>
-              <span style={{ fontSize: 12, color: "#aaa", margin: "0 4px" }}>→</span>
+              <span style={{ fontSize: 12, color: "var(--subtle)", margin: "0 4px" }}>→</span>
               <span style={{ fontSize: 14, color: "#9b59b6" }}>{v.masu}</span>
-              <div style={{ fontSize: 11, color: "#888" }}>{v.vi}</div>
+              <div style={{ fontSize: 11, color: "var(--subtle)" }}>{v.vi}</div>
             </div>
           ))}
         </div>
@@ -192,17 +192,17 @@ const SECTIONS: Section[] = [
             { dict: "話す", masu: "話します", vi: "nói" },
             { dict: "行く", masu: "行きます", vi: "đi" },
           ].map((v) => (
-            <div key={v.dict} style={{ padding: "8px 10px", background: "rgba(255,255,255,0.8)", borderRadius: 8, border: "1px solid #a8c8e8" }}>
+            <div key={v.dict} style={{ padding: "8px 10px", background: "var(--surface-glass)", borderRadius: 8, border: "1px solid color-mix(in srgb, #a8c8e8 var(--pastel-keep), var(--line-strong))" }}>
               <span style={{ fontSize: 16, fontWeight: 700, color: "#5b8ecf" }}>{v.dict}</span>
-              <span style={{ fontSize: 12, color: "#aaa", margin: "0 4px" }}>→</span>
+              <span style={{ fontSize: 12, color: "var(--subtle)", margin: "0 4px" }}>→</span>
               <span style={{ fontSize: 14, color: "#5b8ecf" }}>{v.masu}</span>
-              <div style={{ fontSize: 11, color: "#888" }}>{v.vi}</div>
+              <div style={{ fontSize: 11, color: "var(--subtle)" }}>{v.vi}</div>
             </div>
           ))}
         </div>
 
         <RuleBox accent="#9b59b6">
-          <Text style={{ fontSize: 13, color: "#555" }}>
+          <Text style={{ fontSize: 13, color: "var(--ink-2)" }}>
             Bất quy tắc chỉ có <strong>2 động từ</strong>:<br />
             する (suru) → します (shimasu) = làm &nbsp;|&nbsp; くる (kuru) → きます (kimasu) = đến
           </Text>
@@ -220,7 +220,7 @@ const SECTIONS: Section[] = [
     content: (
       <div>
         <RuleBox accent="#1abc9c">
-          <Text style={{ fontSize: 14, color: "#444" }}>
+          <Text style={{ fontSize: 14, color: "var(--ink-2)" }}>
             Tiếng Nhật chỉ có <strong>2 thì chính</strong>: hiện tại/tương lai và quá khứ. Thêm từ chỉ thời gian để làm rõ.
           </Text>
         </RuleBox>
@@ -261,10 +261,10 @@ const SECTIONS: Section[] = [
               <Tag color={block.color}>{block.note}</Tag>
             </div>
             {block.items.map((item) => (
-              <div key={item.jp} style={{ padding: "8px 12px", background: "rgba(255,255,255,0.7)", borderRadius: 10, marginBottom: 6, borderLeft: `3px solid ${block.color}66` }}>
-                <div style={{ fontSize: 16, fontWeight: 700, color: "#333" }}>{item.jp}</div>
-                <div style={{ fontSize: 12, color: "#999", fontStyle: "italic" }}>{item.roma}</div>
-                <div style={{ fontSize: 13, color: "#555" }}>→ {item.vi}</div>
+              <div key={item.jp} style={{ padding: "8px 12px", background: "var(--surface-glass)", borderRadius: 10, marginBottom: 6, borderLeft: `3px solid ${block.color}66` }}>
+                <div style={{ fontSize: 16, fontWeight: 700, color: "var(--ink)" }}>{item.jp}</div>
+                <div style={{ fontSize: 12, color: "var(--subtle)", fontStyle: "italic" }}>{item.roma}</div>
+                <div style={{ fontSize: 13, color: "var(--ink-2)" }}>→ {item.vi}</div>
               </div>
             ))}
           </div>
@@ -278,10 +278,10 @@ const SECTIONS: Section[] = [
             ["今", "ima", "bây giờ"],
             ["毎日", "mainichi", "mỗi ngày"],
           ].map(([jp, roma, vi]) => (
-            <div key={jp} style={{ padding: "5px 10px", background: "rgba(255,255,255,0.8)", borderRadius: 8, border: "1px solid #a0e4d3", textAlign: "center" }}>
+            <div key={jp} style={{ padding: "5px 10px", background: "var(--surface-glass)", borderRadius: 8, border: "1px solid color-mix(in srgb, #a0e4d3 var(--pastel-keep), var(--line-strong))", textAlign: "center" }}>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#1abc9c" }}>{jp}</div>
-              <div style={{ fontSize: 10, color: "#aaa" }}>{roma}</div>
-              <div style={{ fontSize: 11, color: "#777" }}>{vi}</div>
+              <div style={{ fontSize: 10, color: "var(--subtle)" }}>{roma}</div>
+              <div style={{ fontSize: 11, color: "var(--muted)" }}>{vi}</div>
             </div>
           ))}
         </div>
@@ -295,10 +295,10 @@ export default function JapaneseBeginnerGuide() {
 
   return (
     <div style={{ padding: "24px 16px", maxWidth: 720, margin: "0 auto" }}>
-      <Title level={2} style={{ textAlign: "center", color: "#5b6b7a", fontSize: "clamp(20px, 5vw, 28px)", marginBottom: 4 }}>
+      <Title level={2} style={{ textAlign: "center", color: "var(--muted)", fontSize: "clamp(20px, 5vw, 28px)", marginBottom: 4 }}>
         Cho người mới bắt đầu
       </Title>
-      <Text style={{ display: "block", textAlign: "center", marginBottom: 28, color: "#8a97a3", fontSize: 14 }}>
+      <Text style={{ display: "block", textAlign: "center", marginBottom: 28, color: "var(--subtle)", fontSize: 14 }}>
         Nền tảng ngữ pháp tiếng Nhật — học trước khi vào JLPT
       </Text>
 
@@ -310,7 +310,7 @@ export default function JapaneseBeginnerGuide() {
               key={sec.id}
               style={{
                 borderRadius: 16,
-                background: sec.color,
+                background: `color-mix(in srgb, ${sec.color} var(--pastel-keep), color-mix(in srgb, ${sec.accent} 12%, var(--surface)))`,
                 border: `1.5px solid ${sec.accent}33`,
                 boxShadow: isOpen ? `0 4px 20px ${sec.accent}22` : "0 2px 8px rgba(0,0,0,0.04)",
                 overflow: "hidden",
@@ -350,8 +350,8 @@ export default function JapaneseBeginnerGuide() {
         })}
       </div>
 
-      <div style={{ marginTop: 28, padding: "16px 20px", background: "linear-gradient(135deg, #fff6ea, #eaf3ff)", borderRadius: 16, border: "1px solid #e0d8f0", textAlign: "center" }}>
-        <Text style={{ fontSize: 14, color: "#666" }}>
+      <div style={{ marginTop: 28, padding: "16px 20px", background: "linear-gradient(135deg, color-mix(in srgb, #fff6ea var(--pastel-keep), var(--surface)), color-mix(in srgb, #eaf3ff var(--pastel-keep), var(--surface)))", borderRadius: 16, border: "1px solid color-mix(in srgb, #e0d8f0 var(--pastel-keep), var(--line-strong))", textAlign: "center" }}>
+        <Text style={{ fontSize: 14, color: "var(--muted)" }}>
           Đã nắm vững cơ bản? Học bảng chữ <strong>Hiragana</strong> ở tab tiếp theo, rồi học cấp <strong>Starter</strong> (từ vựng nền tảng) trước khi vào JLPT N5!
         </Text>
       </div>
