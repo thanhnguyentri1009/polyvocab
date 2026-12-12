@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import type { LearningTrack } from "../utils/learningTrack";
 import type { ThemeMode } from "../utils/themeMode";
+import AutoSpeakToggle from "./AutoSpeakToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 
@@ -108,6 +109,8 @@ export default function AppHeader({ track, onChangeTrack, account, themeMode, on
         )}
 
         <span className="header-spacer" />
+
+        <AutoSpeakToggle />
 
         <ThemeToggle mode={themeMode} onChange={onChangeTheme} />
 

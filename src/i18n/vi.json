@@ -384,6 +384,10 @@
     "questionRange": "Câu {{start}}–{{end}}",
     "noArticle": "Ø (không dùng mạo từ)"
   },
+  "autoSpeak": {
+    "on": "Đọc to đáp án đúng: bật",
+    "off": "Đọc to đáp án đúng: tắt"
+  },
   "hotkeys": {
     "flip": "lật thẻ",
     "navigate": "từ trước / sau",

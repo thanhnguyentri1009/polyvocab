@@ -385,6 +385,10 @@
     "questionRange": "Q {{start}}–{{end}}",
     "noArticle": "Ø (no article)"
   },
+  "autoSpeak": {
+    "on": "Read the answer aloud: on",
+    "off": "Read the answer aloud: off"
+  },
   "hotkeys": {
     "flip": "flip",
     "navigate": "previous / next",

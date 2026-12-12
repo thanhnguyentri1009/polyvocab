@@ -6,6 +6,7 @@ import { useHotkeys } from '../../hooks/useHotkeys'
 import { KeyHint, QuizOption, QuizPrompt, QuizResult, SessionBar, optionState } from '../ui/Session'
 import type { JapaneseWord } from '../../data/japanese/types'
 import { japaneseSpeechText, speak } from '../../utils/speech'
+import { useAutoSpeak } from '../../utils/autoSpeak'
 
 
 interface Question {
@@ -42,6 +43,7 @@ interface JapaneseReviewProps {
 export default function JapaneseReview({ words, pool, onBack }: JapaneseReviewProps) {
   const { t, i18n } = useTranslation()
   const isVietnamese = i18n.language.startsWith('vi')
+  const autoSpeak = useAutoSpeak()
   const [round, setRound] = useState(0)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const questions = useMemo(() => buildQuestions(words, pool), [words, pool, round])
@@ -60,7 +62,7 @@ export default function JapaneseReview({ words, pool, onBack }: JapaneseReviewPr
   const choose = (option: JapaneseWord) => {
     if (selected || flashWrong || wrongOptions.has(option.id)) return
     if (option.id === question.word.id) {
-      speak(japaneseSpeechText(option), 'ja-JP')
+      if (autoSpeak) speak(japaneseSpeechText(option), 'ja-JP')
       setSelected(option)
       if (!erred) setScore((s) => s + 1)
     } else {
