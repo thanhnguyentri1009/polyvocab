@@ -13,6 +13,8 @@ interface ChineseLevelDetailProps {
   onContinue: () => void
   onReview: (selectedKeys?: string[]) => void
   onListen: () => void
+  onReadQuiz: () => void
+  onWrite: () => void
   onBack: () => void
 }
 
@@ -24,7 +26,7 @@ const matches = (w: ChineseWord, q: string) =>
   w.vi.toLowerCase().includes(q)
 const onSpeak = (w: ChineseWord) => speak(chineseSpeechText(w), 'zh-CN')
 
-export default function ChineseLevelDetail({ level, pool, learnedWords, onListen, ...rest }: ChineseLevelDetailProps) {
+export default function ChineseLevelDetail({ level, pool, learnedWords, onListen, onReadQuiz, onWrite, ...rest }: ChineseLevelDetailProps) {
   const { i18n } = useTranslation()
   const isVietnamese = i18n.language.startsWith('vi')
   return (
@@ -36,6 +38,8 @@ export default function ChineseLevelDetail({ level, pool, learnedWords, onListen
       matches={matches}
       onSpeak={onSpeak}
       onListen={onListen}
+      onReadQuiz={onReadQuiz}
+      onWrite={onWrite}
       describe={(w) => ({
         key: w.id,
         primary: w.zh,

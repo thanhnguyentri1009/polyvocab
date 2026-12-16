@@ -3,6 +3,8 @@ import { Button, Checkbox, Empty, Input, Modal, Progress, Segmented } from 'antd
 import {
   ArrowRightOutlined,
   AudioOutlined,
+  EditOutlined,
+  EyeOutlined,
   ReloadOutlined,
   SearchOutlined,
   SoundOutlined,
@@ -32,6 +34,8 @@ interface LevelOverviewProps<T> {
   describe: (word: T) => OverviewWord
   onSpeak: (word: T) => void
   onListen?: () => void
+  onReadQuiz?: () => void
+  onWrite?: () => void
   // Prefix for the track's translation keys: '' (English), 'japanese.', 'chinese.'.
   i18nPrefix: string
   batchSize: number
@@ -50,6 +54,8 @@ export default function LevelOverview<T>({
   describe,
   onSpeak,
   onListen,
+  onReadQuiz,
+  onWrite,
   i18nPrefix,
   batchSize,
   onChangeBatchSize,
@@ -183,6 +189,16 @@ export default function LevelOverview<T>({
           {onListen && (
             <Button size="large" icon={<AudioOutlined />} disabled={!hasProgress} onClick={onListen}>
               {k('listenPractice')}
+            </Button>
+          )}
+          {onReadQuiz && (
+            <Button size="large" icon={<EyeOutlined />} disabled={!hasProgress} onClick={onReadQuiz}>
+              {k('readQuiz')}
+            </Button>
+          )}
+          {onWrite && (
+            <Button size="large" icon={<EditOutlined />} disabled={!hasProgress} onClick={onWrite}>
+              {k('writeQuiz')}
             </Button>
           )}
           <Button

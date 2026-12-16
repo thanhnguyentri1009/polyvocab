@@ -939,6 +939,145 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Writing quiz */
+
+.write-quiz-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.write-quiz-pinyin {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.write-quiz-meaning {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Two-panel layout */
+.write-quiz-panels {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 8px 0 16px;
+}
+
+.write-quiz-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.write-quiz-panel-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* Canvas box — shared styles */
+.write-quiz-canvas {
+  position: relative;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.write-quiz-canvas svg,
+.write-quiz-canvas canvas {
+  display: block;
+}
+
+/* Reference panel: show slightly inset */
+.write-quiz-canvas--ref {
+  border-style: dashed;
+  opacity: 0.9;
+}
+
+/* Drawing panel: 田字格 grid + crosshair */
+.write-quiz-canvas--draw {
+  cursor: crosshair;
+  /* 田字格: faint cross dividing the box into 4 quadrants */
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 50% 50%;
+  background-position: center center;
+}
+
+.write-quiz-status {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 20px;
+  text-align: center;
+}
+
+.write-quiz-status--done {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.write-quiz-status--fail {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.write-quiz-error {
+  font-size: 13px;
+  color: var(--danger);
+  text-align: center;
+  margin: 4px 0 0;
+}
+
+.write-quiz-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Pinyin quiz — character prompt area */
+
+.pinyin-quiz-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 120px;
+}
+
+.pinyin-quiz-zh {
+  font-family: var(--font-serif);
+  font-size: clamp(52px, 12vw, 72px);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.pinyin-quiz-revealed {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--accent);
+  animation: fadeIn 0.2s ease;
+}
+
+.pinyin-quiz-meaning {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
 .session-actions {
   display: flex;
   justify-content: space-between;

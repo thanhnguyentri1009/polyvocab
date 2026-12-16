@@ -4,6 +4,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import ChineseBeginnerGuide from "./ChineseBeginnerGuide";
 import ChineseLevelDetail from "./ChineseLevelDetail";
 import ChineseListenQuiz from "./ChineseListenQuiz";
+import ChinesePinyinQuiz from "./ChinesePinyinQuiz";
+import ChineseWriteQuiz from "./ChineseWriteQuiz";
 import ChineseQuiz from "./ChineseQuiz";
 import ChineseReview from "./ChineseReview";
 import ChineseWordLearn from "./ChineseWordLearn";
@@ -39,6 +41,8 @@ type ChineseStage =
   | "vocabQuiz"
   | "vocabReview"
   | "vocabListen"
+  | "vocabReadQuiz"
+  | "vocabWrite"
   | "sentenceLevelSelect"
   | "sentencePartSelect"
   | "sentenceLearn";
@@ -97,7 +101,11 @@ export default function ChineseApp({ syncCode }: ChineseAppProps) {
                   ? "vocabReview"
                   : subRoute === "listen"
                     ? "vocabListen"
-                    : "vocabLevelDetail"
+                    : subRoute === "read"
+                      ? "vocabReadQuiz"
+                      : subRoute === "write"
+                        ? "vocabWrite"
+                        : "vocabLevelDetail"
           : section === "sentences"
             ? !sentenceLevelKey
               ? "sentenceLevelSelect"
@@ -285,6 +293,26 @@ export default function ChineseApp({ syncCode }: ChineseAppProps) {
     navigate(`/zh/vocabulary/${levelKey.toLowerCase()}`);
   };
 
+  const handleStartReadQuiz = () => {
+    if (!levelKey) return;
+    navigate(`/zh/vocabulary/${levelKey.toLowerCase()}/read`);
+  };
+
+  const handleBackFromReadQuiz = () => {
+    if (!levelKey) return;
+    navigate(`/zh/vocabulary/${levelKey.toLowerCase()}`);
+  };
+
+  const handleStartWrite = () => {
+    if (!levelKey) return;
+    navigate(`/zh/vocabulary/${levelKey.toLowerCase()}/write`);
+  };
+
+  const handleBackFromWrite = () => {
+    if (!levelKey) return;
+    navigate(`/zh/vocabulary/${levelKey.toLowerCase()}`);
+  };
+
   return (
     <>
     <div>
@@ -329,6 +357,8 @@ export default function ChineseApp({ syncCode }: ChineseAppProps) {
           onContinue={handleContinueLearning}
           onReview={handleStartReview}
           onListen={handleStartListen}
+          onReadQuiz={handleStartReadQuiz}
+          onWrite={handleStartWrite}
           onBack={handleBackToLevels}
         />
       )}
@@ -357,6 +387,12 @@ export default function ChineseApp({ syncCode }: ChineseAppProps) {
       )}
       {stage === "vocabListen" && level && (
         <ChineseListenQuiz words={reviewWords} pool={pool} accent={level.accent} onBack={handleBackFromListen} />
+      )}
+      {stage === "vocabReadQuiz" && level && (
+        <ChinesePinyinQuiz words={reviewWords} pool={pool} onBack={handleBackFromReadQuiz} />
+      )}
+      {stage === "vocabWrite" && level && (
+        <ChineseWriteQuiz words={reviewWords} onBack={handleBackFromWrite} />
       )}
       {stage === "sentenceLevelSelect" && (
         <SentenceLevelSelect
