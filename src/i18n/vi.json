@@ -49,7 +49,7 @@
     "guestHintBefore": "Chỉ muốn khám phá? Không muốn dùng email — hãy nhập ",
     "guestHintAfter": " bên dưới để vào thẳng.",
     "guestWord": "guest",
-    "codePlaceholder": "Nhập tên của bạn, hoặc gõ 'guest'",
+    "codePlaceholder": "guest",
     "continue": "Tiếp tục",
     "signUpLoginInstead": "Đăng ký / đăng nhập bằng tài khoản thay thế",
     "invalidCode": "Nhập tên hoặc mã không chứa ký tự \"/\" hoặc \".\".",

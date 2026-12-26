@@ -49,7 +49,7 @@
     "guestHintBefore": "Just exploring? Don't want to use an email — type ",
     "guestHintAfter": " below to jump straight in.",
     "guestWord": "guest",
-    "codePlaceholder": "Enter your name, or type 'guest'",
+    "codePlaceholder": "guest",
     "continue": "Continue",
     "signUpLoginInstead": "Sign up / log in with an account instead",
     "invalidCode": "Enter a name or code without \"/\" or \".\" characters.",
