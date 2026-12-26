@@ -334,7 +334,7 @@ export default function SyncCodeGate({ onSubmit }: SyncCodeGateProps) {
                 setMode("account");
                 setCodeError("");
               }}
-              style={{ marginTop: 12, color: "var(--subtle)" }}
+              style={{ marginTop: 12, color: "var(--subtle)", maxWidth: "100%", height: "auto", whiteSpace: "normal" }}
             >
               {t("syncGate.signUpLoginInstead")}
             </Button>
